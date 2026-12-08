@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+  <title>Reddirect URL Preview</title>
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Reddirect URL Preview</h1>
+    <p>See the first redirect Reddirect would make when enabled with site access. Your input stays on this page.</p>
+    <form novalidate autocomplete="off">
+      <label for="url">URL to check</label>
+      <div class="controls">
+        <input id="url" type="url" inputmode="url" placeholder="https://nba.reddit.com/top?t=week#now"
+               spellcheck="false" autocapitalize="off" required>
+        <button type="submit" disabled>Preview URL</button>
+      </div>
+    </form>
+    <section class="result" role="status" aria-atomic="true">
+      <strong id="verdict">Loading redirect rules…</strong>
+      <p id="detail"></p>
+      <code id="destination" hidden></code>
+    </section>
+    <noscript>Enable JavaScript to preview a URL.</noscript>
+  </main>
+</body>
+</html>

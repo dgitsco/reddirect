@@ -6,6 +6,10 @@
   "version": "1.0.0",
   "description": "__MSG_extDescription__",
   "minimum_chrome_version": "114",
+  "options_ui": {
+    "page": "preview/index.html",
+    "open_in_tab": true
+  },
   "homepage_url": "https://github.com/kwonye/reddirect",
   "permissions": [
     "declarativeNetRequest"

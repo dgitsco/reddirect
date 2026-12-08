@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BE1A00000000000000000018 /* preview in Resources */ = {isa = PBXBuildFile; fileRef = BE1A0000000000000000001A /* preview */; };
+		BE1A00000000000000000019 /* preview in Resources */ = {isa = PBXBuildFile; fileRef = BE1A0000000000000000001A /* preview */; };
 		BE7932F32F5A21DE00018A22 /* App Icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BE7932F22F5A21DE00018A22 /* App Icon.icon */; };
 		BE7932F42F5A21DE00018A22 /* App Icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BE7932F22F5A21DE00018A22 /* App Icon.icon */; };
 		BEAA09972F59E4E300F08DFB /* Reddirect Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BEAA09962F59E4E300F08DFB /* Reddirect Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -59,6 +61,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		BE1A0000000000000000001A /* preview */ = {isa = PBXFileReference; lastKnownFileType = folder; name = preview; path = ../chrome/preview; sourceTree = SOURCE_ROOT; };
 		BE7932F22F5A21DE00018A22 /* App Icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "App Icon.icon"; sourceTree = "<group>"; };
 		BEAA09662F59E4E100F08DFB /* Reddirect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Reddirect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BEAA09802F59E4E300F08DFB /* ReddirectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReddirectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -156,6 +159,7 @@
 				BEAA09682F59E4E100F08DFB /* Reddirect */,
 				BEAA09832F59E4E300F08DFB /* ReddirectTests */,
 				BEAA099A2F59E4E300F08DFB /* Reddirect Extension */,
+				BE1A0000000000000000001A /* preview */,
 				BE1A0000000000000000000C /* Reddirect iOS */,
 				BE1A00000000000000000017 /* Shared */,
 				BEAA09672F59E4E100F08DFB /* Products */,
@@ -348,6 +352,7 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				BE7932F32F5A21DE00018A22 /* App Icon.icon in Resources */,
+				BE1A00000000000000000018 /* preview in Resources */,
 			);
 		};
 		BE1A00000000000000000007 /* Resources */ = {
@@ -358,6 +363,7 @@
 		BE1A0000000000000000000B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				BE1A00000000000000000019 /* preview in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */

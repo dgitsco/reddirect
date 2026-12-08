@@ -5,6 +5,10 @@
     "name": "__MSG_extension_name__",
     "description": "__MSG_extension_description__",
     "version": "1.0",
+    "options_ui": {
+        "page": "preview/index.html",
+        "open_in_tab": true
+    },
 
     "icons": {
         "16": "images/toolbar-icon-16.png",

@@ -2,6 +2,10 @@
 
 Reddirect is a cross-browser extension setup that redirects Reddit subdomains like `nba.reddit.com` to canonical subreddit routes like `https://reddit.com/r/nba`.
 
+## Preview a URL
+
+Open **Extension options** from Reddirect’s details in Chrome, or open Reddirect’s options from Safari’s extension settings. Paste a full HTTP or HTTPS URL and select **Preview URL**. The preview shows the first destination from Reddirect’s rules or why the URL would stay unchanged. It runs locally without visiting the URL or changing extension settings.
+
 ## Behavior Contract
 
 - Redirect only `http` and `https` URLs.
