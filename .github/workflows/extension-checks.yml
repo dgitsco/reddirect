@@ -1,0 +1,31 @@
+name: Extension checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Chrome and Safari tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run release:chrome:check --prefix chrome
+      - run: npm ci --ignore-scripts --prefix chrome
+      - run: npm test --prefix chrome
+      - run: node --test tests/*.test.mjs
+      - name: Exercise the Playwright screenshot tool
+        working-directory: chrome
+        run: |
+          ./node_modules/.bin/playwright install --with-deps chromium
+          npm run generate:screenshots

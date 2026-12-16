@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
 const projectRoot = resolve(import.meta.dirname, "..");
-const chromeRoot = resolve(projectRoot, "chrome");
+const chromeRoot = projectRoot;
 const manifestPath = resolve(chromeRoot, "manifest.json");
 const packagePath = resolve(projectRoot, "package.json");
 const rulesPath = resolve(chromeRoot, "rules", "subdomain-redirects.json");
