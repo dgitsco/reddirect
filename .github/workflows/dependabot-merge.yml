@@ -97,6 +97,20 @@ jobs:
                       and pr["head"]["sha"] == sha and pr["head"]["repo"]["full_name"] == repo
                       and pr["head"]["ref"].startswith(os.environ["BOT_BRANCH"])
                       and pr["mergeable_state"] == "clean", "PR identity, head or mergeability changed")
+              blocked_labels = {"do not merge", "no automerge", "no auto merge", "hold", "manual review"}
+              labels = {re.sub(r"[^a-z0-9]+", " ", x["name"].lower()).strip() for x in pr["labels"]}
+              require(not labels.intersection(blocked_labels), "the PR is labeled for manual review")
+              latest_reviews = {}
+              for page in range(1, 11):
+                  reviews = request(f"/pulls/{number}/reviews?per_page=100&page={page}")
+                  for review in reviews:
+                      if review["user"] and review["state"] in {"CHANGES_REQUESTED", "APPROVED", "DISMISSED"}:
+                          latest_reviews[review["user"]["id"]] = review["state"]
+                  if len(reviews) < 100:
+                      break
+              else:
+                  require(False, "the review history is too long to verify")
+              require("CHANGES_REQUESTED" not in latest_reviews.values(), "a reviewer requested changes")
               base = pr["base"]["sha"]
               require(re.fullmatch(r"[a-f0-9]{40}", base), "invalid base")
               ancestry = request(f"/compare/{base}...{sha}")
