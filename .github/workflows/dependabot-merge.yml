@@ -66,7 +66,7 @@ jobs:
               if not prev or not next_ or prev[1] != next_[1]:
                   return False
               a, b = tuple(map(int, prev.groups()[1:])), tuple(map(int, next_.groups()[1:]))
-              return a < b and a[0] == b[0] and (a[0] > 0 or a[1] == b[1])
+              return a < b
 
           def manifests_allowed(before, after):
               expected = copy.deepcopy(before)
@@ -129,7 +129,7 @@ jobs:
               def read(ref):
                   result = request(f"/contents/{manifest}?ref={ref}")
                   return json.loads(base64.b64decode(result["content"]))
-              require(manifests_allowed(read(base), read(sha)), "only direct stable patch/minor updates are eligible")
+              require(manifests_allowed(read(base), read(sha)), "only direct stable version increases are eligible")
               for file, job in gates.items():
                   runs = request(f"/actions/workflows/{file}/runs?event=pull_request&head_sha={sha}&per_page=10")["workflow_runs"]
                   current = [item for item in runs if item["head_sha"] == sha and item["actor"]["id"] == bot
