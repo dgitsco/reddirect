@@ -11,6 +11,6 @@
     "generate:screenshots": "node ./scripts/generate-screenshots.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.58.2"
+    "playwright": "^1.66.0"
   }
 }
