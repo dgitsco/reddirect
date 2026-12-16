@@ -97,6 +97,13 @@ jobs:
                       and pr["head"]["sha"] == sha and pr["head"]["repo"]["full_name"] == repo
                       and pr["head"]["ref"].startswith(os.environ["BOT_BRANCH"])
                       and pr["mergeable_state"] == "clean", "PR identity, head or mergeability changed")
+              require(pr["commits"] == 1, "the PR is not a single bot-authored commit")
+              commits = request(f"/pulls/{number}/commits?per_page=2")
+              require(len(commits) == 1 and commits[0]["sha"] == sha
+                      and (commits[0]["author"] or {}).get("id") == bot
+                      and (commits[0]["committer"] or {}).get("id") == 19864447
+                      and commits[0]["commit"]["verification"]["verified"] is True,
+                      "the head is not a verified Dependabot commit")
               blocked_labels = {"do not merge", "no automerge", "no auto merge", "hold", "manual review"}
               labels = {re.sub(r"[^a-z0-9]+", " ", x["name"].lower()).strip() for x in pr["labels"]}
               require(not labels.intersection(blocked_labels), "the PR is labeled for manual review")
