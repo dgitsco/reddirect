@@ -23,16 +23,21 @@ for (const [browser, base, fallback] of targets) {
       destination: `https://reddit.com/r/nba/top%20posts?t=week${webKit ? "#now" : ""}`,
       fragmentOmitted: !webKit
     });
-    assert.equal(preview("https://nba.reddit.com").destination, `https://reddit.com/r/nba/${webKit ? "undefined" : ""}`);
+    assert.equal(preview("https://nba.reddit.com").destination, "https://reddit.com/r/nba/");
+    assert.equal(preview("https://nba.reddit.com/top%20posts").destination, "https://reddit.com/r/nba/top%20posts");
+    assert.equal(preview("https://nba.reddit.com:8443?t=week").destination, "https://reddit.com/r/nba/?t=week");
+    assert.equal(
+      preview("https://nba.reddit.com/top#now").destination,
+      `https://reddit.com/r/nba/top${webKit ? "#now" : ""}`
+    );
   });
 
   test(`${browser} preview shows how the bundled exceptions and unmatched URLs are handled`, () => {
     for (const host of core.RESERVED_HOSTS) {
-      assert.deepEqual(preview(`https://${host}.reddit.com/path`), webKit
-        ? { kind: "redirect", destination: `https://reddit.com/r/${host}/pathundefined`, fragmentOmitted: false }
-        : { kind: "allowed" });
+      assert.deepEqual(preview(`https://${host}.reddit.com`), { kind: "allowed" });
+      assert.deepEqual(preview(`https://${host}.reddit.com:8443/path?t=week#now`), { kind: "allowed" });
     }
-    assert.equal(preview("https://old.reddit.com:8443/r/nba?t=week").destination, "https://reddit.com/r/old/r/nba?t=week");
+    assert.equal(preview("https://olden.reddit.com/r/nba").destination, "https://reddit.com/r/olden/r/nba");
     assert.deepEqual(preview("https://reddit.com/r/nba"), { kind: "unmatched" });
     assert.deepEqual(preview("https://foo.bar.reddit.com/"), { kind: "unmatched" });
     assert.deepEqual(preview("https://nba.reddit.com.example.test/"), { kind: "outside" });

@@ -2,7 +2,7 @@ export function createPreview(rules, { fallback, webKit = false } = {}) {
   // The bundled rules use main-frame regex filters with allow and redirect actions.
   const mainFrameRules = rules
     .filter(({ condition }) => condition.resourceTypes.includes("main_frame"))
-    // WebKit's content rule compiler skips the alternation in the bundled allow filters.
+    // WebKit's content rule compiler does not support alternation in a regex filter.
     .filter(({ condition }) => !webKit || !condition.regexFilter.includes("|"))
     .sort((a, b) => b.priority - a.priority || Number(b.action.type === "allow") - Number(a.action.type === "allow"))
     .map(({ condition, action }) => ({

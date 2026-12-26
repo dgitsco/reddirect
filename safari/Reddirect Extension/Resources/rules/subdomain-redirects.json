@@ -6,7 +6,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://www\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://www\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -17,7 +17,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://old\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://old\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -28,7 +28,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://new\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://new\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -39,7 +39,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://i\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://i\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -50,7 +50,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://m\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://m\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -61,7 +61,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://np\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://np\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -72,7 +72,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://mod\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://mod\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -83,7 +83,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://api\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://api\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -94,7 +94,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://oauth\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://oauth\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -105,7 +105,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://out\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://out\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -116,7 +116,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://amp\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://amp\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -127,7 +127,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://gateway\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://gateway\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -138,7 +138,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://pay\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://pay\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -149,7 +149,7 @@
       "type": "allow"
     },
     "condition": {
-      "regexFilter": "^https?://accounts\\.reddit\\.com(?:[/?#]|$)",
+      "regexFilter": "^https?://accounts\\.reddit\\.com[:/]",
       "resourceTypes": ["main_frame"]
     }
   },
@@ -159,11 +159,11 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "regexSubstitution": "https://reddit.com/r/\\1\\2\\3"
+        "regexSubstitution": "https://reddit.com/r/\\1\\2"
       }
     },
     "condition": {
-      "regexFilter": "^https?://([^./?#:]+)\\.reddit\\.com(?::[0-9]+)?([^?#]*)?(\\?[^#]*)?(?:#.*)?$",
+      "regexFilter": "^https?://([^./?#:]+)\\.reddit\\.com(?::[0-9]+)?(/[^#]*)(?:#.*)?$",
       "resourceTypes": ["main_frame"]
     }
   }

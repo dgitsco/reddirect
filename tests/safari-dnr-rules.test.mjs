@@ -52,10 +52,10 @@ test('Safari DNR rules should correctly redirect Reddit subdomains', async (t) =
     const regex = new RegExp(redirectRule.condition.regexFilter);
     
     // Test: https://nba.reddit.com should match
-    assert.ok(regex.test('https://nba.reddit.com'), 'Should match nba.reddit.com');
+    assert.ok(regex.test(new URL('https://nba.reddit.com').href), 'Should match nba.reddit.com');
     
     // Test: http://nba.reddit.com should also match
-    assert.ok(regex.test('http://nba.reddit.com'), 'Should match http://nba.reddit.com');
+    assert.ok(regex.test(new URL('http://nba.reddit.com').href), 'Should match http://nba.reddit.com');
   });
 
   await t.test('should preserve path and query in redirect', () => {
@@ -71,6 +71,7 @@ test('Safari DNR rules should correctly redirect Reddit subdomains', async (t) =
     assert.ok(match, 'Should capture groups');
     assert.ok(match[1], 'Should capture subdomain (group 1)');
     assert.strictEqual(match[1], 'nba', 'Group 1 should be the subdomain');
+    assert.strictEqual(match[2], '/top?t=week', 'Group 2 should capture both the path and query');
   });
 
   await t.test('should not redirect reserved hosts', () => {
@@ -79,7 +80,7 @@ test('Safari DNR rules should correctly redirect Reddit subdomains', async (t) =
     const reservedHosts = ['www', 'old', 'new', 'i', 'm', 'api'];
     
     reservedHosts.forEach(host => {
-      const url = `https://${host}.reddit.com`;
+      const url = new URL(`https://${host}.reddit.com`).href;
       const hasAllowRule = allowRules.some(rule => 
         new RegExp(rule.condition.regexFilter).test(url)
       );
